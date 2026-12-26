@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IFRS 18 官方演进与四大解读交互时间树（截至 2026.12.27）</title>
+<style>
+  :root {
+    --bg: #f6f8fc;
+    --bg-dot: rgba(15, 23, 42, 0.06);
+    --surface: rgba(255, 255, 255, 0.92);
+    --surface-solid: #ffffff;
+    --surface-soft: #f1f5f9;
+    --ink: #0f172a;
+    --ink-2: #475569;
+    --ink-3: #64748b;
+    --line: #cbd5e1;
+    --border: rgba(15, 23, 42, 0.09);
+
+    /* Status palette */
+    --c-standard: #059669;
+    --c-standard-bg: #ecfdf5;
+    --c-standard-glow: rgba(5, 150, 105, 0.28);
+
+    --c-agenda: #2563eb;
+    --c-agenda-bg: #eff6ff;
+    --c-agenda-glow: rgba(37, 99, 235, 0.28);
+
+    --c-ed: #d97706;
+    --c-ed-bg: #fffbeb;
+    --c-ed-glow: rgba(217, 119, 6, 0.28);
+
+    --c-support: #6366f1;
+    --c-support-bg: #eef2ff;
+    --c-support-glow: rgba(99, 102, 241, 0.26);
+
+    /* Big Four accents */
+    --pwc: #d04a02;
+    --pwc-bg: #fff4ed;
+    --ey: #856d00;
+    --ey-bg: #fefce8;
+    --deloitte: #1e7a2b;
+    --deloitte-bg: #f0fdf4;
+    --kpmg: #00338d;
+    --kpmg-bg: #eff6ff;
+
+    --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.10);
+    --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.22);
+    --radius: 18px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: hidden; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, sans-serif;
+    color: var(--ink);
+    background-color: var(--bg);
+    background-image: radial-gradient(var(--bg-dot) 1px, transparent 1px);
+    background-size: 22px 22px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header & sticky toolbar */
+  .hero {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 36px 20px 18px;
+    text-align: center;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-2);
+    margin-bottom: 12px;
+  }
+  .hero-badge .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--c-standard);
+    box-shadow: 0 0 0 3px var(--c-standard-bg);
+  }
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: clamp(24px, 4vw, 34px);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .hero p {
+    margin: 0 auto;
+    max-width: 720px;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+
+  /* KPI Strip */
+  .kpi-strip {
+    max-width: 960px;
+    margin: 20px auto 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    box-shadow: var(--shadow-sm);
+    text-align: left;
+  }
+  .kpi b {
+    display: block;
+    font-size: 20px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  .kpi span {
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+
+  /* Sticky Control Bar */
+  .toolbar-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    padding: 10px 16px;
+    background: rgba(246, 248, 252, 0.84);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  }
+  .toolbar {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .pill {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--ink-2);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s var(--ease);
+  }
+  .pill:hover {
+    border-color: rgba(15, 23, 42, 0.25);
+    transform: translateY(-1px);
+  }
+  .pill .swatch {
+    width: 8px; height: 8px; border-radius: 50%;
+  }
+  .pill.active {
+    background: var(--ink);
+    color: #ffffff;
+    border-color: var(--ink);
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+  }
+  .pill.active[data-filter="standard"] { background: var(--c-standard); border-color: var(--c-standard); }
+  .pill.active[data-filter="agenda"] { background: var(--c-agenda); border-color: var(--c-agenda); }
+  .pill.active[data-filter="ed"] { background: var(--c-ed); border-color: var(--c-ed); }
+  .pill.active[data-filter="support"] { background: var(--c-support); border-color: var(--c-support); }
+  .pill.active .swatch { background: #ffffff !important; }
+
+  .toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .count-chip {
+    font-size: 12px;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+    padding: 4px 8px;
+  }
+
+  /* Toggle Switch for Big Four Mode */
+  .toggle-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    border-radius: 999px;
+    padding: 5px 12px 5px 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+    transition: all 0.22s var(--ease);
+  }
+  .toggle-btn:hover {
+    border-color: var(--c-agenda);
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.14);
+  }
+  .switch-track {
+    width: 34px;
+    height: 20px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    position: relative;
+    transition: background 0.22s var(--ease);
+    flex-shrink: 0;
+  }
+  .switch-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ffffff;
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.22);
+    transition: transform 0.22s var(--ease);
+  }
+  .toggle-btn[aria-pressed="true"] {
+    background: #eff6ff;
+    border-color: rgba(37, 99, 235, 0.35);
+    color: #1e3a8a;
+  }
+  .toggle-btn[aria-pressed="true"] .switch-track {
+    background: #2563eb;
+  }
+  .toggle-btn[aria-pressed="true"] .switch-thumb {
+    transform: translateX(14px);
+  }
+
+  /* Timeline Tree Container */
+  .tree-wrap {
+    max-width: 1120px;
+    margin: 22px auto 64px;
+    padding: 0 20px 24px;
+    position: relative;
+  }
+  .tree-spine {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 3px;
+    transform: translateX(-50%);
+    background: linear-gradient(180deg, #94a3b8 0%, #6366f1 18%, #059669 36%, #2563eb 68%, #d97706 86%, #059669 100%);
+    border-radius: 99px;
+    opacity: 0.72;
+  }
+
+  .phase-section {
+    position: relative;
+    padding-top: 12px;
+    margin-bottom: 24px;
+  }
+  .phase-header {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    margin: 14px 0 26px;
+  }
+  .phase-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+  }
+  .phase-pill .phase-sub {
+    font-weight: 500;
+    color: #cbd5e1;
+    font-size: 12px;
+  }
+
+  /* Tree Node Row */
+  .node-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 64px 1fr;
+    align-items: center;
+    margin-bottom: 22px;
+    transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+  }
+  .node-row.is-dimmed {
+    opacity: 0.22;
+    filter: grayscale(0.6);
+  }
+  .node-row.is-hidden {
+    display: none;
+  }
+
+  /* Central Anchor Dot */
+  .node-anchor {
+    grid-column: 2;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    z-index: 4;
+  }
+  .anchor-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 4px solid var(--node-color);
+    box-shadow: 0 0 0 4px var(--bg), 0 0 0 6px rgba(15, 23, 42, 0.06);
+    transition: transform 0.26s var(--ease), box-shadow 0.26s var(--ease);
+    cursor: pointer;
+  }
+  .branch-line {
+    position: absolute;
+    top: 50%;
+    height: 2.5px;
+    width: 32px;
+    background: var(--line);
+    transform: translateY(-50%);
+    transition: background 0.26s var(--ease), box-shadow 0.26s var(--ease), width 0.26s var(--ease);
+    z-index: -1;
+  }
+  .node-row.side-left .branch-line { right: 50%; }
+  .node-row.side-right .branch-line { left: 50%; }
+
+  /* Card placement */
+  .node-slot-left { grid-column: 1; display: flex; justify-content: flex-end; }
+  .node-slot-right { grid-column: 3; display: flex; justify-content: flex-start; }
+
+  .node-card {
+    position: relative;
+    width: 100%;
+    max-width: 470px;
+    text-align: left;
+    background: var(--surface-solid);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--node-color);
+    border-radius: var(--radius);
+    padding: 15px 17px;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: transform 0.26s var(--ease), box-shadow 0.26s var(--ease), border-color 0.26s var(--ease);
+  }
+  .node-row.side-left .node-card {
+    border-left: 1px solid var(--border);
+    border-right: 4px solid var(--node-color);
+  }
+
+  .node-row[data-status="standard"] { --node-color: var(--c-standard); --node-bg: var(--c-standard-bg); --node-glow: var(--c-standard-glow); }
+  .node-row[data-status="agenda"]   { --node-color: var(--c-agenda);   --node-bg: var(--c-agenda-bg);   --node-glow: var(--c-agenda-glow); }
+  .node-row[data-status="ed"]       { --node-color: var(--c-ed);       --node-bg: var(--c-ed-bg);       --node-glow: var(--c-ed-glow); }
+  .node-row[data-status="support"]  { --node-color: var(--c-support);  --node-bg: var(--c-support-bg);  --node-glow: var(--c-support-glow); }
+
+  /* Hover interactive glow + lift + branch highlight */
+  .node-row:hover .node-card,
+  .node-card:focus-visible {
+    transform: translateY(-4px) scale(1.015);
+    border-color: var(--node-color);
+    box-shadow: 0 14px 32px var(--node-glow), 0 4px 12px rgba(15, 23, 42, 0.08);
+    outline: none;
+  }
+  .node-row:hover .branch-line {
+    background: var(--node-color);
+    box-shadow: 0 0 10px var(--node-glow);
+    width: 38px;
+  }
+  .node-row:hover .anchor-dot {
+    transform: scale(1.38);
+    box-shadow: 0 0 0 4px var(--bg), 0 0 14px 3px var(--node-glow);
+  }
+
+  .node-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+  .node-date {
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--node-color);
+    background: var(--node-bg);
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .status-tag {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-2);
+    background: var(--surface-soft);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .node-title {
+    margin: 0 0 5px;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.38;
+  }
+  .node-desc {
+    margin: 0 0 10px;
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+  .node-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+  .firm-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .firm-chip {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 5px;
+    letter-spacing: 0.01em;
+  }
+  .firm-chip.pwc { color: var(--pwc); background: var(--pwc-bg); }
+  .firm-chip.ey { color: var(--ey); background: var(--ey-bg); }
+  .firm-chip.deloitte { color: var(--deloitte); background: var(--deloitte-bg); }
+  .firm-chip.kpmg { color: var(--kpmg); background: var(--kpmg-bg); }
+  .firm-dots.is-muted { opacity: 0.35; }
+
+  .click-hint {
+    font-weight: 600;
+    color: var(--node-color);
+    white-space: nowrap;
+  }
+
+  /* Hover Tooltip Preview */
+  .node-tooltip {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+    width: min(290px, 86vw);
+    background: #0f172a;
+    color: #f8fafc;
+    font-size: 12px;
+    line-height: 1.45;
+    padding: 8px 11px;
+    border-radius: 10px;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.28);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+    z-index: 25;
+  }
+  .node-tooltip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: #0f172a;
+  }
+  .node-card:hover .node-tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Floating Modal / Glassmorphism Popup */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(15, 23, 42, 0.48);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.24s var(--ease);
+  }
+  .modal-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .modal-panel {
+    width: 100%;
+    max-width: 760px;
+    max-height: 88vh;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 24px;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: translateY(18px) scale(0.97);
+    transition: transform 0.28s var(--ease);
+  }
+  .modal-backdrop.is-open .modal-panel {
+    transform: translateY(0) scale(1);
+  }
+  .modal-head {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  }
+  .modal-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .modal-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--ink);
+  }
+  .modal-close {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--ink-2);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s var(--ease);
+  }
+  .modal-close:hover {
+    background: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+    transform: rotate(90deg);
+  }
+
+  .modal-body {
+    padding: 20px 24px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .section-box {
+    border-radius: 16px;
+    padding: 16px 18px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+  }
+  .section-box h3 {
+    margin: 0 0 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .section-box p {
+    margin: 0 0 10px;
+    font-size: 14px;
+    color: #1e293b;
+    line-height: 1.6;
+  }
+  .section-box p:last-child { margin-bottom: 0; }
+  .official-list {
+    margin: 6px 0 10px;
+    padding-left: 18px;
+    font-size: 13.5px;
+    color: #334155;
+  }
+  .official-list li { margin-bottom: 4px; }
+  .audit-callout {
+    background: #eff6ff;
+    border: 1px solid rgba(37, 99, 235, 0.2);
+    border-radius: 12px;
+    padding: 10px 13px;
+    font-size: 13px;
+    color: #1e3a8a;
+    margin-top: 8px;
+  }
+  .ext-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #2563eb;
+    text-decoration: none;
+    border-bottom: 1px dotted #2563eb;
+    padding-bottom: 1px;
+    transition: opacity 0.18s ease;
+  }
+  .ext-link:hover { opacity: 0.72; }
+
+  /* Big Four Panel inside Modal */
+  .b4-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .b4-header h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .b4-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .b4-card {
+    border-radius: 14px;
+    padding: 13px 14px;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  }
+  .b4-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+  }
+  .b4-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .b4-firm {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .b4-firm.pwc { color: var(--pwc); background: var(--pwc-bg); }
+  .b4-firm.ey { color: var(--ey); background: var(--ey-bg); }
+  .b4-firm.deloitte { color: var(--deloitte); background: var(--deloitte-bg); }
+  .b4-firm.kpmg { color: var(--kpmg); background: var(--kpmg-bg); }
+  .b4-date {
+    font-size: 11px;
+    color: var(--ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .b4-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.38;
+  }
+  .b4-text {
+    font-size: 12.5px;
+    color: var(--ink-2);
+    line-height: 1.5;
+    margin: 0;
+    flex: 1;
+  }
+  .b4-note {
+    font-size: 11.5px;
+    color: var(--ink-3);
+    font-style: italic;
+  }
+  .b4-off-notice {
+    border-radius: 12px;
+    padding: 12px 14px;
+    background: #f1f5f9;
+    border: 1px dashed #cbd5e1;
+    font-size: 13px;
+    color: var(--ink-2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .modal-foot {
+    padding: 12px 24px;
+    border-top: 1px solid var(--border);
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .nav-btns { display: flex; gap: 8px; }
+  .btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: #ffffff;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.18s var(--ease);
+  }
+  .btn:hover:not(:disabled) {
+    background: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+  }
+  .btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .btn-primary {
+    background: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: #1e293b;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #0f172a;
+    color: #f8fafc;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+    box-shadow: 0 10px 26px rgba(15, 23, 42, 0.28);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s var(--ease);
+    z-index: 120;
+  }
+  .toast.is-show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Footer disclaimer */
+  .page-foot {
+    max-width: 960px;
+    margin: 0 auto 48px;
+    padding: 0 20px;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-3);
+  }
+
+  /* Responsive mobile collapse to single left spine */
+  @media (max-width: 820px) {
+    .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tree-spine { left: 26px; transform: none; }
+    .phase-header { justify-content: flex-start; padding-left: 34px; }
+    .node-row {
+      grid-template-columns: 36px 1fr;
+      gap: 6px;
+    }
+    .node-anchor { grid-column: 1; }
+    .node-slot-left, .node-slot-right { grid-column: 2; justify-content: flex-start; }
+    .node-row.side-left .branch-line,
+    .node-row.side-right .branch-line { left: 50%; right: auto; width: 20px; }
+    .node-row:hover .branch-line { width: 24px; }
+    .node-card,
+    .node-row.side-left .node-card {
+      max-width: 100%;
+      border-left: 4px solid var(--node-color);
+      border-right: 1px solid var(--border);
+    }
+    .node-tooltip { display: none; }
+    .b4-grid { grid-template-columns: 1fr; }
+    .modal-head, .modal-body, .modal-foot { padding-left: 16px; padding-right: 16px; }
+  }
+*{box-sizing:border-box}
+:root{--blue:#2563eb;--ink:#0f172a;--muted:#52647c;--shadow:0 8px 26px rgba(15,23,42,.055)}
+html{scroll-padding-top:84px}
+body{margin:0;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#f6f8fc radial-gradient(rgba(15,23,42,.065) 1px,transparent 1px) 0 0/22px 22px}
+body:before{display:none}
+.sitebar,.nav-shell{background:#ffffffed;border-bottom:1px solid #0f172a12;backdrop-filter:blur(20px)}
+.sitebar nav,.nav-shell nav{max-width:1520px;margin:auto;display:flex;align-items:center;padding:12px 4%;gap:22px;font-size:14px;line-height:1.6}
+.sitebar a,.nav-links a,.brand{text-decoration:none;font-weight:650;color:#475569;white-space:nowrap}
+.sitebar a:first-child,.brand{color:#0f172a;margin-right:auto;display:flex;gap:11px;align-items:center;font-size:15px;font-weight:750}
+.sitebar a:hover,.nav-links a:hover,.nav-links a:first-child,.sitebar [aria-current=page]{color:#1d4ed8}
+.sitebar b,.brand .mark{display:grid;place-items:center;color:white;background:#2358d6;border-radius:10px;width:34px;height:34px;box-shadow:0 3px 9px #2563eb26;font-weight:750}
+#dashboard{padding-top:36px}
+#dashboard .headrow{display:flex;align-items:center;flex-direction:column-reverse;text-align:center;gap:13px;margin-bottom:14px}
+.headrow #boardTitle,.story h1{font-size:clamp(28px,3.2vw,44px);font-weight:820;letter-spacing:-.037em;line-height:1.26;margin:0}
+.headrow #snapshot,.edition{display:inline-flex;align-items:center;gap:9px;padding:6px 13px;border-radius:30px;background:#ecfdf5;color:#047857;font-size:12px;border:1px solid #a7f3d0;line-height:1.5;font-weight:650}
+#snapshot:before,.edition:before{content:"";background:#059669;width:7px;height:7px;border-radius:50%;box-shadow:0 0 0 4px #10b9811c}
+.introline{text-align:center;color:#52647c;font-size:15px;margin:0 auto 22px}
+.feature{display:flex;flex-wrap:wrap;gap:9px;align-items:center;justify-content:center;margin:0 auto 30px}
+.feature a,.feature button{display:flex;align-items:center;gap:9px;background:white;border:1px solid #dbe3f1;padding:9px 14px;border-radius:13px;font-weight:620;font-size:13px;min-height:42px;box-shadow:0 3px 8px #0f172a06;color:#273850;text-decoration:none}
+.feature button:before{content:'';width:7px;height:7px;border-radius:50%;background:#059669}
+.feature a:last-child{color:white;background:#2358d6;border-color:#2358d6}
+.feature a:hover,.feature button:hover,.glass:hover{border-color:#93b3fa;transform:translateY(-1px)}
+.glass,.table-shell,.resource,.topic,.tool,.controls{background:#fffffff5;border-radius:18px;border:1px solid #0f172a16;box-shadow:var(--shadow)}
+.controls{padding:11px}.controls input,.controls select{background-color:#f8fafc}
+.glass{transition:.2s ease;position:relative}
+.charthead h3{display:flex;gap:9px;align-items:center}
+.charthead h3:before{content:'';height:17px;width:4px;border-radius:6px;background:#2563eb}
+.glass:nth-child(2) h3:before{background:#059669}.glass:nth-child(3) h3:before{background:#6366f1}
+#dashboard.section{margin-bottom:38px}
+.section h2{font-size:clamp(25px,2.1vw,34px)}
+#tree-query{min-width:0;max-width:90%;border:1px solid #cbd5e1;border-radius:12px;font:inherit;font-size:14px;color:#0f172a;background:white;padding:11px 17px;width:380px;margin-top:20px}
+.node-row.is-dimmed,.phase-section:not(:has(.node-row:not(.is-dimmed))){display:none}
+#tree-empty{margin:42px auto;max-width:340px;text-align:center;background:white;padding:24px;border-radius:14px}
+@media(max-width:1040px){.nav-links{gap:14px}.nav-shell nav{gap:10px}.brand-extra,#navContact{display:none}}
+@media(max-width:825px){.nav-shell nav,.sitebar nav{gap:8px;flex-wrap:wrap;padding:10px 4%}.nav-links{gap:12px}.brand{font-size:0;gap:0}.sitebar nav a,.nav-links a{font-size:12px}.sitebar a:first-child{font-size:13px;gap:7px}.nav-links a#toTable{display:none}.introline{font-size:13px;max-width:90%}}
+@media(max-width:610px){.nav-shell nav{display:block;position:relative}.brand,.brand-extra{font-size:14px;gap:9px;display:flex;width:fit-content}.nav-links{justify-content:space-between;margin-top:9px;gap:4px}.nav-links #lang{position:absolute;right:4%;top:10px}.nav-links a#navCases{display:inline}.sitebar nav{gap:12px}.sitebar a:first-child span{display:none}.feature{gap:6px;margin-bottom:18px}.feature a,.feature button{padding:6px 9px;font-size:12px;min-height:36px;gap:5px}.feature a:last-child{width:100%;justify-content:center}.controls{padding:8px}.sitebar a:first-child{font-size:0;gap:0}#dashboard{padding-top:24px}html{scroll-padding-top:105px}}
+@media(max-width:385px){.nav-links a{font-size:11px}.nav-links a#navCases{display:none}}
+.sitebar b{font-size:14px}
+@media print{.sitebar,.nav-shell,.feature,.toolbar-wrap{display:none}body{background:#fff}}
+</style>
+</head>
+<body><div class="sitebar"><nav><a href="index.html"><b>18</b>IFRS 18 <span>Research</span></a><a href="index.html#cases">应用案例</a><a aria-current="page" href="timeline.html">官方时间树</a><a href="article.html">研究博文</a><a href="index.html#learn">学习中心</a></nav></div>
+
+<header class="hero">
+  <div class="hero-badge"><span class="dot"></span> 资料核对至 2026 年 12 月 27 日 · IASB / IFRIC</div>
+  <h1>IFRS 18 官方文件时间树</h1>
+  <p>从立项到首次执行，点开节点查看通俗解读、原始文件和实务检查项。四大解读可单独关闭。</p><input id="tree-query" type="search" placeholder="搜主题或段落，如：汇兑、MPM、B123" aria-label="搜索时间树">
+
+  <div class="kpi-strip" aria-label="关键里程碑统计">
+    <div class="kpi"><b style="color:var(--c-standard)">2024.04.09</b><span>IFRS 18 正式发布（取代 IAS 1）</span></div>
+    <div class="kpi"><b style="color:var(--c-agenda)">11 项</b><span>IFRS 18 议程决定（4 + 7）</span></div>
+    <div class="kpi"><b style="color:var(--c-ed)">2026.12.10</b><span>替代所得税税费征求意见稿</span></div>
+    <div class="kpi"><b style="color:var(--ink)">2027.01.01</b><span>强制生效（追溯适用，允许提前）</span></div>
+  </div>
+</header>
+
+<div class="toolbar-wrap" role="region" aria-label="时间树筛选与浮窗开关">
+  <div class="toolbar">
+    <div class="filter-group" role="group" aria-label="按监管效力筛选">
+      <button type="button" class="pill active" data-filter="all">全部节点</button>
+      <button type="button" class="pill" data-filter="standard"><span class="swatch" style="background:var(--c-standard)"></span>已发布准则与修订</button>
+      <button type="button" class="pill" data-filter="agenda"><span class="swatch" style="background:var(--c-agenda)"></span>IFRIC 终局议程决定</button>
+      <button type="button" class="pill" data-filter="ed"><span class="swatch" style="background:var(--c-ed)"></span>草案与暂定意见</button>
+      <button type="button" class="pill" data-filter="support"><span class="swatch" style="background:var(--c-support)"></span>研究与配套进展</button>
+    </div>
+
+    <div class="toolbar-right">
+      <span class="count-chip" id="visible-count">显示 19 / 19 节点</span>
+      <button type="button" class="toggle-btn" id="b4-toggle" aria-pressed="true" title="开启或关闭浮窗中的四大专业解读">
+        <span class="switch-track"><span class="switch-thumb"></span></span>
+        <span id="b4-toggle-label">四大解读浮窗：已开启</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<main class="tree-wrap" id="tree-root" aria-label="IFRS 18 时间树">
+  <div class="tree-spine" aria-hidden="true"></div>
+  <!-- Rendered by JS -->
+</main>
+
+<div hidden id="tree-empty">没有匹配的节点，请清空搜索或更换分类。</div><footer class="page-foot">官方资料由本站归纳，实务建议为作者分析。四大资料沿用原时间树，部分是背景指南，未逐篇重新核验。<br>按 ← / → 浏览相邻节点，Esc 关闭。<a href="article.html">阅读本期研究博文 →</a></footer>
+
+<!-- Floating Modal -->
+<div class="modal-backdrop" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <div>
+        <div class="modal-meta">
+          <span class="node-date" id="modal-date"></span>
+          <span class="status-tag" id="modal-status"></span>
+        </div>
+        <h2 class="modal-title" id="modal-title"></h2>
+      </div>
+      <button type="button" class="modal-close" id="modal-close" aria-label="关闭浮窗">×</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-foot">
+      <div class="nav-btns">
+        <button type="button" class="btn" id="modal-prev">← 上一节点</button>
+        <button type="button" class="btn" id="modal-next">下一节点 →</button>
+      </div>
+      <button type="button" class="btn btn-primary" id="modal-close-foot">关闭浮窗</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function() {
+  const STATUS_META = {
+    standard: { label: '已发布准则与修订', color: '#059669' },
+    agenda:   { label: 'IFRIC 终局议程决定', color: '#2563eb' },
+    ed:       { label: '草案与暂定意见', color: '#d97706' },
+    support:  { label: '研究与配套进展', color: '#6366f1' }
+  };
+
+  const PHASES = [
+    { id: 'p1', title: '发布前背景与正式发布', sub: '2014.07 – 2024.04.09' },
+    { id: 'p2', title: '2024–2025 过渡支持与分类标准', sub: '2024.05 – 2026.03' },
+    { id: 'p3', title: '2026 年议程决定与狭义修订', sub: '2026.01 – 2026.12' },
+    { id: 'p4', title: '2027 年生效与后续咨询节点', sub: '2027.01.01 – 2027.04.09' }
+  ];
+
+  
+  const NODES = [
+  {
+    "id": "n1",
+    "date": "2014.07",
+    "phase": "p1",
+    "status": "support",
+    "title": "为什么从利润表开始改？",
+    "short": "两家公司都报经营利润，却可能一家算入投资收益，另一家不算。IASB 启动业绩报告研究，希望先让读者看懂数字的边界。",
+    "tooltip": "两家公司都报经营利润，却可能一家算入投资收益，另一家不算。IASB 启动业绩报告研究，希望先让读者看懂数字的边界。",
+    "summary": "两家公司都报经营利润，却可能一家算入投资收益，另一家不算。IASB 启动业绩报告研究，希望先让读者看懂数字的边界。",
+    "highlights": [
+      "项目后来称为主要财务报表（Primary Financial Statements）。研究阶段提出的问题可以解释改革动机，并非当年的列报要求。"
+    ],
+    "auditImpact": "把同行的经营利润逐项拆开，标出利息、投资收益和一次性损益的去向。",
+    "officialUrl": "https://www.ifrs.org/content/dam/ifrs/project/primary-financial-statements/exposure-draft/ed-basis-for-conclusions-general-presentation-disclosures.pdf#page=6",
+    "officialLabel": "查看官方原文",
+    "bigFour": [
+      {
+        "firm": "deloitte",
+        "name": "Deloitte",
+        "date": "2024.04",
+        "title": "IAS Plus: IFRS 18 准则历史与演进",
+        "text": "系统追溯了 PFS 项目自 2014 年研究立项至最终取代 IAS 1 的完整历程，帮助财务团队把握三大支柱（分类小计、MPM、汇总拆分）的形成脉络。",
+        "url": "https://www.iasplus.com/en/standards/ifrs/ifrs-18",
+        "note": "背景指引（立项当时未单独刊发专评）"
+      },
+      {
+        "firm": "ey",
+        "name": "EY",
+        "date": "2026.04",
+        "title": "Applying IFRS: A closer look at IFRS 18",
+        "text": "总结 IASB 十年调研所解决的核心痛点：不同公司“经营利润”口径不一、管理层业绩指标游离于审计范围之外。",
+        "url": "https://www.ey.com/en_gl/technical/ifrs-technical-resources/applying-ifrs-a-closer-look-at-ifrs-18-updated-april-2026",
+        "note": "综合指引（含项目背景回顾）"
+      }
+    ],
+    "related": "https://www.ifrs.org/content/dam/ifrs/meetings/2016/april/iasb/primary-financial-statements/ap21-comment-letter-analysis.pdf"
+  },
+  {
+    "id": "n2",
+    "date": "2019.12",
+    "phase": "p1",
+    "status": "ed",
+    "title": "ED/2019/7 把想法变成报表样稿",
+    "short": "征求意见稿首次让企业试填一套更可比的利润表，也要求解释管理层自己使用的利润口径。",
+    "tooltip": "征求意见稿首次让企业试填一套更可比的利润表，也要求解释管理层自己使用的利润口径。",
+    "summary": "征求意见稿首次让企业试填一套更可比的利润表，也要求解释管理层自己使用的利润口径。",
+    "highlights": [
+      "读草案要带着版本意识。比如草案讨论过将联营及合营企业区分为与主营业务一体和非一体，不能把当年的小计直接复制到终稿。"
+    ],
+    "auditImpact": "用草案理解为何修改，用最终准则核对科目去向。",
+    "officialUrl": "https://www.ifrs.org/projects/completed-projects/2024/primary-financial-statements/ed-primary-financial-statements/",
+    "officialLabel": "查看官方原文",
+    "bigFour": [
+      {
+        "firm": "deloitte",
+        "name": "Deloitte",
+        "date": "2024.04",
+        "title": "IAS Plus: IFRS 18 立法沿革与变化对照",
+        "text": "梳理了从 ED/2019/7 到正式准则的关键修改点，特别是放弃区分“整体/非整体联营企业”、改以投资类别统一列报的演变。",
+        "url": "https://www.iasplus.com/en/standards/ifrs/ifrs-18",
+        "note": "综合沿革指引"
+      }
+    ],
+    "related": "https://www.ifrs.org/content/dam/ifrs/project/primary-financial-statements/exposure-draft/ed-illustrative-examples-general-presentation-disclosures.pdf"
+  },
+  {
+    "id": "n3",
+    "date": "2023.07",
+    "phase": "p1",
+    "status": "support",
+    "title": "IASB 同意进入表决程序",
+    "short": "历经反馈和重新审议，方案进入正式文本起草及表决环节。企业有了更可靠的改造方向。",
+    "tooltip": "历经反馈和重新审议，方案进入正式文本起草及表决环节。企业有了更可靠的改造方向。",
+    "summary": "历经反馈和重新审议，方案进入正式文本起草及表决环节。企业有了更可靠的改造方向。",
+    "highlights": [
+      "此时已讨论生效日及过渡安排。表决授权和准则发布是两件事，条款编号仍应回到最终文本。"
+    ],
+    "auditImpact": "检查早期系统需求书里引用的草案编号和小计名称。",
+    "officialUrl": "https://www.ifrs.org/news-and-events/updates/iasb/2023/iasb-update-july-2023/",
+    "officialLabel": "查看官方原文",
+    "bigFour": [
+      {
+        "firm": "ey",
+        "name": "EY",
+        "date": "2026.04",
+        "title": "Applying IFRS: 过渡期与系统筹备要点",
+        "text": "提示企业关注 2027.01.01 追溯适用要求对比较期财务数据及信息系统改造周期的影响，尽早完成科目表映射。",
+        "url": "https://www.ey.com/en_gl/technical/ifrs-technical-resources/applying-ifrs-a-closer-look-at-ifrs-18-updated-april-2026",
+        "note": "实务指引"
+      }
+    ],
+    "related": "https://www.ifrs.org/content/dam/ifrs/meetings/2023/october/iasb/ap21a-sweep-issues-related-to-aggregation-and-disaggregation-and-other-topics.pdf"
+  },
+  {
+    "id": "n4",
+    "date": "2024.04.09",
+    "phase": "p1",
+    "status": "standard",
+    "title": "IFRS 18 发布，接替 IAS 1",
+    "short": "先把收入费用放入经营、投资、筹资、所得税和终止经营五类，再看哪些小计和附注能解释业绩。",
+    "tooltip": "先把收入费用放入经营、投资、筹资、所得税和终止经营五类，再看哪些小计和附注能解释业绩。",
+    "summary": "先把收入费用放入经营、投资、筹资、所得税和终止经营五类，再看哪些小计和附注能解释业绩。",
+    "highlights": [
+      "经营类是剩余类别。异常、波动大或只出现一次，并不自动意味着应移出经营类。",
+      "通常列示经营利润、融资和所得税前利润。以向客户提供融资为主要业务的企业要检查第二个小计的例外。",
+      "符合定义的管理层定义的业绩指标（MPM）集中在一项附注解释，主表与附注还要重新判断汇总粒度。"
+    ],
+    "auditImpact": "为每类交易记录来源、业务目的和例外。单独测试 IAS 7 间接法起点和利息、股利现金流。",
+    "officialUrl": "https://www.ifrs.org/news-and-events/news/2024/04/new-ifrs-accounting-standard-will-aid-investor-analysis-of-companies-financial-performance/",
+    "officialLabel": "查看官方原文",
+    "bigFour": [
+      {
+        "firm": "deloitte",
+        "name": "Deloitte",
+        "date": "2024.04.11",
+        "title": "iGAAP in Focus: IASB publishes IFRS 18",
+        "text": "全面拆解五大分类、主营业务判定、MPM 监管与 IAS 7/IAS 33 联动修改，指出企业应立即盘点外部公开沟通渠道中的非 GAAP 指标。",
+        "url": "https://www.iasplus.com/en/publications/global/igaap-in-focus/2024/ifrs-18"
+      },
+      {
+        "firm": "ey",
+        "name": "EY",
+        "date": "2026.04",
+        "title": "Applying IFRS: A closer look at IFRS 18",
+        "text": "在 2024 首发指引（IFRS Developments Issue 23）基础上持续迭代，提供大量跨行业损益表模板、FAQ 与主营业务判定案例。",
+        "url": "https://www.ey.com/en_gl/technical/ifrs-technical-resources/applying-ifrs-a-closer-look-at-ifrs-18-updated-april-2026"
+      },
+      {
+        "firm": "pwc",
+        "name": "PwC",
+        "date": "2026.08",
+        "title": "PwC In depth: IFRS 18 实施支持总览",
+        "text": "特别提醒 IASB 决定不为 IFRS 18 设立专门过渡资源工作组（TRG），所有复杂实务问题将通过常规支持机制及 IFRIC 议程决定解决。",
+        "url": "https://viewpoint.pwc.com/gx/en/pwc/in-depth/2026/ib_int202606.html"
+      },
+      {
+        "firm": "kpmg",
+        "name": "KPMG",
+        "date": "2026",
+        "title": "Illustrative disclosures: Initial application of IFRS 18",
+        "text": "提供首次执行 IFRS 18 的完整示例合并财务报表与披露模板，帮助编制者直观看清利润表重构及 MPM 附注呈现标准。",
+        "url": "https://assets.kpmg.com/content/dam/kpmgsites/at/pdf/dienstleistungen/audit/kpmg-ifrs-konzermabschluss-anwendung-ifrs-18-muster-englisch.pdf.coredownload.inline.pdf"
+      }
+    ]
+  },
+  {
+    "id": "n5",
+    "date": "2024.05 起",
+    "phase": "p2",
+    "status": "support",
+    "title": "官方培训把条款还原为业务问题",
+    "short": "阅读配套材料时，先看一家公司靠什么赚钱，再判断利息和投资收益在哪一栏。",
+    "tooltip": "阅读配套材料时，先看一家公司靠什么赚钱，再判断利息和投资收益在哪一栏。",
+    "summary": "阅读配套材料时，先看一家公司靠什么赚钱，再判断利息和投资收益在哪一栏。",
+    "highlights": [
+      "同样是收取利息，制造商的闲置资金与银行向客户放贷可能走向不同的类别。培训和示例不替代准则。"
+    ],
+    "auditImpact": "分别为集团和母公司单体写一页业务事实，附分部资料和内部考核证据。",
+    "officialUrl": "https://www.ifrs.org/supporting-implementation/supporting-materials-by-ifrs-standards/ifrs-18/",
+    "officialLabel": "查看官方原文",
+    "bigFour": [
+      {
+        "firm": "deloitte",
+        "name": "Deloitte",
+        "date": "2026.06.07",
+        "title": "iGAAP in Focus: Preparing for IFRS 18",
+        "text": "强调集团母公司应同步梳理内部管理报告体系与合并包模板，并关注 IFRS 18 与 IFRS 19 等新准则的并行影响。",
+        "url": "https://www.iasplus.com/en/publications/global/newsletters/igaap-in-focus/2026/ifrs-18-application"
+      }
+    ]
+  },
+  {
+    "id": "n6",
+    "date": "2025.03",
+    "phase": "p2",
+    "status": "support",
+    "title": "数字化分类标准接上新报表",
+    "short": "一张 PDF 显示正确，还要让机器能读对。新增小计、附注和标签需要一起更新。",
+    "tooltip": "一张 PDF 显示正确，还要让机器能读对。新增小计、附注和标签需要一起更新。",
+    "summary": "一张 PDF 显示正确，还要让机器能读对。新增小计、附注和标签需要一起更新。",
+    "highlights": [
+      "IFRS Accounting Taxonomy 提供数字化标签。采用哪一版及何时申报，还要看上市地要求。"
+    ],
+    "auditImpact": "从账套抽一笔折旧，追到职能费用、性质附注及电子报告，排查重复标记。",
+    "officialUrl": "https://www.ifrs.org/content/ifrs/home/projects/completed-projects/2025/ifrs-accounting-taxonomy-update-primary-financial-statements.html",
+    "officialLabel": "查看官方原文",
+    "bigFour": [
+      {
+        "firm": "deloitte",
+        "name": "Deloitte",
+        "date": "2026.06.07",
+        "title": "iGAAP in Focus: 过渡准备与披露系统",
+        "text": "提示数字报告标签变更并非纯 IT 任务，财务团队需核实 MPM 与性质/功能拆分表在新分类标准下的粒度要求。",
+        "url": "https://www.iasplus.com/en/publications/global/newsletters/igaap-in-focus/2026/ifrs-18-application"
+      }
+    ]
+  },
+  {
+    "id": "n7",
+    "date": "2025.06–2026.03",
+    "phase": "p2",
+    "status": "support",
+    "title": "旧议程决定进入清理",
+    "short": "IAS 1 被替代后，历史答复中的段落引用和论证也需要复核。",
+    "tooltip": "IAS 1 被替代后，历史答复中的段落引用和论证也需要复核。",
+    "summary": "IAS 1 被替代后，历史答复中的段落引用和论证也需要复核。",
+    "highlights": [
+      "引用换号、分析仍可沿用和决定撤回是三种不同结果。反向保理的后续结论见 2026 年 7 月。"
+    ],
+    "auditImpact": "给旧底稿加上原条款、新条款、处理状态和核对日期。",
+    "officialUrl": "https://www.ifrs.org/projects/work-plan/updates-to-committees-agenda-decisions-for-ifrs-18/",
+    "officialLabel": "查看官方原文",
+    "bigFour": [
+      {
+        "firm": "pwc",
+        "name": "PwC",
+        "date": "2026.10.09",
+        "title": "PwC In depth: 议程决定更新进展",
+        "text": "跟踪指出 IASB 于 2026 年 1 月决定暂缓撤销反向保理议程决定并开展定向调研，同时于 5 月暂缓通过两项非所得税/吨位税更新决定。",
+        "url": "https://viewpoint.pwc.com/gx/en/pwc/in-depth/2026/ib_int202606.html"
+      },
+      {
+        "firm": "ey",
+        "name": "EY",
+        "date": "2026.04",
+        "title": "IFRS Developments Issue 248",
+        "text": "明确历史议程决定更新虽不修改准则本身，但编制者必须评估既有列报口径（尤其涉及非所得税税费）是否与 IFRS 18 一致。",
+        "url": "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/technical/ifrs-technical-resources/documents/en-gl-ifrs-dev-248-ifrs-18-agenda-decisions-04-2026.pdf?mkt_tok=ISCA"
+      }
+    ]
+  },
+  {
+    "id": "n8",
+    "date": "2026.04",
+    "phase": "p3",
+    "status": "agenda",
+    "title": "首批四项决定：从费用到外汇",
+    "short": "3 月会议纪要的 4 月增补给出四个具体场景。难点在于找对报表层级、触发条件和实际管理的风险。",
+    "tooltip": "3 月会议纪要的 4 月增补给出四个具体场景。难点在于找对报表层级、触发条件和实际管理的风险。",
+    "summary": "3 月会议纪要的 4 月增补给出四个具体场景。难点在于找对报表层级、触发条件和实际管理的风险。",
+    "highlights": [
+      "① 费用性质（第 83 段）：经营类只要有按职能列报的费用行，即使该行是其他准则要求的，也要评估五类性质金额的披露。",
+      "② 单体报表：若母公司的唯一实质活动是投资未合并子公司，在所述事实下这就是其主要业务。集团的业务判断不能直接下推。",
+      "③ 内部借款汇兑差额：合并抵销后仍留在损益的汇差有两种合理理解。可归入经营类，或追随抵销前相关损益的类别，后者在成本或努力过度时归经营。相似事实要一致处理。",
+      "④ 外汇衍生工具：例中实际管理的是净负债敞口，外部衍生工具损益随之列入筹资类。不能把所有外汇合约都设为筹资。"
+    ],
+    "auditImpact": "取一笔跨币种内部借款，复现单体分录、抵销和残留汇差，再对照资金部风险文件。",
+    "officialUrl": "https://www.ifrs.org/news-and-events/updates/ifric/2026/ifric-update-march-2026/",
+    "officialLabel": "查看官方原文",
+    "bigFour": [
+      {
+        "firm": "ey",
+        "name": "EY",
+        "date": "2026.04",
+        "title": "IFRS Developments Issue 248: IFRS 18 Agenda decisions",
+        "text": "逐项解析 4 项终局决定，强调母公司个别报表与合并报表对“主营业务”的判断结论可能不同，企业须留存客观证据支撑。",
+        "url": "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/technical/ifrs-technical-resources/documents/en-gl-ifrs-dev-248-ifrs-18-agenda-decisions-04-2026.pdf?mkt_tok=ISCA"
+      },
+      {
+        "firm": "pwc",
+        "name": "PwC",
+        "date": "2026.10.09",
+        "title": "PwC In depth: 实务启示汇总",
+        "text": "特别提示：混合列报同样触发按性质补充披露；若披露金额与损益表确认金额不一致，必须提供差异的定性解释。",
+        "url": "https://viewpoint.pwc.com/gx/en/pwc/in-depth/2026/ib_int202606.html"
+      },
+      {
+        "firm": "kpmg",
+        "name": "KPMG",
+        "date": "2026.07.03",
+        "title": "Q2 2026 Current Developments – Spotlight on IFRS",
+        "text": "将 4 项决定纳入 2026 年第二季度焦点追踪，提醒跨国集团重点核查集中管理外汇风险的外部衍生品分类与集团内借款汇兑差额。",
+        "url": "https://assets.kpmg.com/content/dam/kpmgsites/ca/pdf/2026/07/ca-q2-2026-curdev-ifrs-en.pdf.coredownload.inline.pdf"
+      }
+    ]
+  },
+  {
+    "id": "n9",
+    "date": "2026.06",
+    "phase": "p3",
+    "status": "standard",
+    "title": "IAS 28 澄清公允价值选择权",
+    "short": "一项联营或合营投资能否选择公允价值计量，可能改变后续损益在利润表中的位置。",
+    "tooltip": "一项联营或合营投资能否选择公允价值计量，可能改变后续损益在利润表中的位置。",
+    "summary": "一项联营或合营投资能否选择公允价值计量，可能改变后续损益在利润表中的位置。",
+    "highlights": [
+      "这次修订澄清选择权适用范围，随企业首次应用 IFRS 18 生效。不能据此把所有权益法投资改按公允价值计量。"
+    ],
+    "auditImpact": "逐项保留计量资格和选择依据，再判断损益列报，避免从目标经营利润反推计量选择。",
+    "officialUrl": "https://www.ifrs.org/news-and-events/news/2026/06/iasb-issues-amendments-clarifying-fair-value-option-ias-28/",
+    "officialLabel": "查看官方原文",
+    "bigFour": [
+      {
+        "firm": "deloitte",
+        "name": "Deloitte",
+        "date": "2026.06",
+        "title": "IAS Plus: iGAAP in Focus（IAS 28 修订专题）",
+        "text": "指出该修订消除了 IFRS 18 列报分类与 IAS 28 计量资格之间的口径错配，并建议相关金融与投资机构在 2027 年切换前一并评估政策选择。",
+        "url": "https://www.iasplus.com/en/publications/global/newsletters/igaap-in-focus"
+      }
+    ],
+    "related": "https://www.ifrs.org/projects/completed-projects/2026/amendments-to-the-fair-value-option-ias-28/"
+  },
+  {
+    "id": "n15",
+    "date": "2026.07",
+    "phase": "p3",
+    "status": "support",
+    "title": "反向保理旧决定将撤回",
+    "short": "IASB 在 7 月会议决定，自 2027 年 1 月 1 日起撤回 2020 年的反向保理议程决定。",
+    "tooltip": "IASB 在 7 月会议决定，自 2027 年 1 月 1 日起撤回 2020 年的反向保理议程决定。",
+    "summary": "IASB 在 7 月会议决定，自 2027 年 1 月 1 日起撤回 2020 年的反向保理议程决定。",
+    "highlights": [
+      "被撤回的是旧议程决定。供应商融资合同、债务条款和现金流仍需分析，披露责任也不能据此一并删除。"
+    ],
+    "auditImpact": "给每项安排画出供应商、银行和买方的付款时间线，核对负债性质和流动性信息。",
+    "officialUrl": "https://www.ifrs.org/news-and-events/updates/iasb/2026/iasb-update-july-2026/",
+    "officialLabel": "查看官方原文",
+    "bigFour": []
+  },
+  {
+    "id": "n10",
+    "date": "2026.09",
+    "phase": "p3",
+    "status": "ed",
+    "title": "暂定意见：出租物业能否独立产生回报？",
+    "short": "第 53(c) 段的关键词是“很大程度上独立”。物业需要维修，是否就一定不能独立创造回报？",
+    "tooltip": "第 53(c) 段的关键词是“很大程度上独立”。物业需要维修，是否就一定不能独立创造回报？",
+    "summary": "第 53(c) 段的关键词是“很大程度上独立”。物业需要维修，是否就一定不能独立创造回报？",
+    "highlights": [
+      "暂定分析认为资源间存在互动不必然否定独立回报。要看租金多大程度依赖企业把其他资源组合起来提供服务。",
+      "意见期已于 11 月 30 日结束。截止不等于定稿，还要另查投资这类资产是否属于主要业务。"
+    ],
+    "auditImpact": "比较仅提供日常维护的出租物业与深度运营的酒店，记录租约、定价和服务承诺。",
+    "officialUrl": "https://www.ifrs.org/news-and-events/updates/ifric/2026/ifric-update-september-2026/",
+    "officialLabel": "查看官方原文",
+    "bigFour": [
+      {
+        "firm": "kpmg",
+        "name": "KPMG",
+        "date": "2026.09.30",
+        "title": "KPMG IFRIC Agenda Decisions Update (Sep 2026)",
+        "text": "强调该议程决定影响面超越投资基金，所有持有债务或股权投资的主体均须在切换 IFRS 18 时重新审视资产归类证据。",
+        "url": "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/ifrs-agenda-decisions-30-september-2026.pdf.coredownload.inline.pdf"
+      }
+    ],
+    "related": "https://www.ifrs.org/projects/work-plan/assets-generate-return-independently-entity-other-resources/tad-cl-assets-generate-return/"
+  },
+  {
+    "id": "n11",
+    "date": "2026.11",
+    "phase": "p3",
+    "status": "ed",
+    "title": "暂定意见：哪些毛利类小计可以排除？",
+    "short": "银行把多项同类收入与直接相关费用相抵，得到的净额可能属于类似毛利的小计，不一定是 MPM。",
+    "tooltip": "银行把多项同类收入与直接相关费用相抵，得到的净额可能属于类似毛利的小计，不一定是 MPM。",
+    "summary": "银行把多项同类收入与直接相关费用相抵，得到的净额可能属于类似毛利的小计，不一定是 MPM。",
+    "highlights": [
+      "第 B123 段下要看组成和直接相关性。把口径称为“毛利”并不能自动排除，也不能将个案套给所有银行净收益。"
+    ],
+    "auditImpact": "列出每个收入流、对应成本和分摊规则，另外标出总部费用及管理层调整。",
+    "officialUrl": "https://www.ifrs.org/news-and-events/updates/ifric/2026/ifric-update-november-2026/",
+    "officialLabel": "查看官方原文",
+    "bigFour": [
+      {
+        "firm": "deloitte",
+        "name": "Deloitte",
+        "date": "2026.12",
+        "title": "IAS Plus: 2026 Q4 IFRIC 动态追踪",
+        "text": "指出该临时决定对金融行业意义重大，提醒机构在 2027 年 2 月 2 日截止日前评估自身核心业绩小计并及时反馈意见。",
+        "url": "https://www.iasplus.com/en/news/2026/12/ed-presentation-of-taxes-ifrs-18"
+      },
+      {
+        "firm": "ey",
+        "name": "EY",
+        "date": "2026.12.09",
+        "title": "Good Group – IFRS 18 示例年报",
+        "text": "在最新提前采用示例报表中示范了 MPM 判定逻辑与单一附注披露（Note 16），提示需逐项评估外部披露的每个小计。",
+        "url": "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/technical/ifrs-technical-resources/documents/ey-gl-good-group-ifrs-18-december-09-2026.pdf"
+      }
+    ]
+  },
+  {
+    "id": "n16",
+    "date": "2026.12",
+    "phase": "p3",
+    "status": "support",
+    "title": "现金流量表项目仍在讨论",
+    "short": "IASB 讨论所得税现金流及简化披露，也涉及把类似 MPM 的披露思路延伸到现金流指标。",
+    "tooltip": "IASB 讨论所得税现金流及简化披露，也涉及把类似 MPM 的披露思路延伸到现金流指标。",
+    "summary": "IASB 讨论所得税现金流及简化披露，也涉及把类似 MPM 的披露思路延伸到现金流指标。",
+    "highlights": [
+      "会议文件 20 组反映的是另一个项目的暂定方向。自由现金流不会仅因这次讨论成为现行 IFRS 18 的损益类 MPM。"
+    ],
+    "auditImpact": "把已发布的 IAS 7 配套修改与研究中的现金流披露分开排期。",
+    "officialUrl": "https://www.ifrs.org/news-and-events/updates/iasb/2026/iasb-update-december-2026/",
+    "officialLabel": "查看官方原文",
+    "bigFour": []
+  },
+  {
+    "id": "n13",
+    "date": "2026.12.10",
+    "phase": "p3",
+    "status": "ed",
+    "title": "征求意见：代替所得税征收的税费",
+    "short": "拟议范围很窄。法律明确规定缴所得税或另一项直接替代税费，才可能符合提案。",
+    "tooltip": "拟议范围很窄。法律明确规定缴所得税或另一项直接替代税费，才可能符合提案。",
+    "summary": "拟议范围很窄。法律明确规定缴所得税或另一项直接替代税费，才可能符合提案。",
+    "highlights": [
+      "提案拟在所得税类别中单列该税费，并解释性质、金额和计算依据。按营业额计征这一特征本身并不够。"
+    ],
+    "auditImpact": "保留当地法条及二选一机制的证据，先做模拟列报，不据草案改变正式报表。",
+    "officialUrl": "https://www.ifrs.org/projects/work-plan/presentation-taxes-other-changes-not-income-taxes-scope-ias-12-ifrs-18/ed-cl-presentation-tax-charges-income-taxes/",
+    "officialLabel": "查看官方原文",
+    "bigFour": [
+      {
+        "firm": "pwc",
+        "name": "PwC",
+        "date": "2026.12.21",
+        "title": "PwC In brief: Tax charges substituting for income taxes",
+        "text": "明确提案仅涉及列报与披露，不改变计量；举出沙特 Zakat、部分吨位税及按行业收入计征的替代税负作为典型适用场景，且生效日尚未确定。",
+        "url": "https://viewpoint.pwc.com/ca/en/pwc/in-briefs/2026/ib_int202624.html"
+      },
+      {
+        "firm": "deloitte",
+        "name": "Deloitte",
+        "date": "2026.12.10",
+        "title": "iGAAP in Focus: ED/2026/2 深度解析",
+        "text": "详述提案仅在法规明确“缴纳所得税或该特定税负之一”时适用，并联动修订 IFRS 18 小计标签/MPM 规则及 IFRS 19 披露要求。",
+        "url": "https://www.iasplus.com/en/publications/global/newsletters/igaap-in-focus/2026/ed-ifrs-18-presentation-of-taxes"
+      }
+    ],
+    "related": "https://www.ifrs.org/news-and-events/news/2026/12/iasb-proposes-amendments-ifrs-18-presentation-tax-charges/"
+  },
+  {
+    "id": "n12",
+    "date": "2026.12",
+    "phase": "p3",
+    "status": "agenda",
+    "title": "第二批七项决定：指标和集团融资",
+    "short": "11 月 IFRIC 会议纪要的 12 月增补共八项，其中一项涉及 IFRS 10。下列七项才计入 IFRS 18。",
+    "tooltip": "11 月 IFRIC 会议纪要的 12 月增补共八项，其中一项涉及 IFRS 10。下列七项才计入 IFRS 18。",
+    "summary": "11 月 IFRIC 会议纪要的 12 月增补共八项，其中一项涉及 IFRS 10。下列七项才计入 IFRS 18。",
+    "highlights": [
+      "① 假设性收支：调整项目即使从未在账上确认，相关小计仍可能满足 MPM 定义。要检查其他条件并能调节至可比准则金额。",
+      "② 车辆租赁：在所述制造商出租人的事实下，融资租赁与经营租赁有共同盈利驱动和管理方式，可以合并评估主要业务。",
+      "③ 混合列报：如果最有用的结构需要混合方式，就应采用。一部分工资进入销售成本，另一部分可按性质列出，标签须说清覆盖范围。",
+      "④ 指标名称：不要求标题塞入每一项调整。名称须忠实描述指标，附注要把计算方法说清。",
+      "⑤ 现金及现金等价物：若以投资第 53(c) 段金融资产为主要业务，即使还向客户融资，第 56(a) 段优先，全部现金及现金等价物的相关损益列经营类。这里讨论的是损益。",
+      "⑥ 集团借款：第 65(a)(ii) 段的政策在集团层面一致适用。第 66 段的“全部”可合理理解为所有指定负债，或其中无法区分用途的部分。按 IAS 8 一致运用，并在适用时检查第 57 段联动。",
+      "⑦ 公开沟通：只向少数负有保密义务的人发送的资料可能不公开。保密条款不是自动豁免，要看实际接收者和传播限制。"
+    ],
+    "auditImpact": "把每项判断落到一份真实文件：路演资料发放清单、调整明细、费用分摊表或集团融资用途表。",
+    "officialUrl": "https://www.ifrs.org/news-and-events/updates/ifric/2026/ifric-update-november-2026/",
+    "officialLabel": "查看官方原文",
+    "bigFour": [
+      {
+        "firm": "kpmg",
+        "name": "KPMG",
+        "date": "2026.09.30",
+        "title": "KPMG IFRIC Agenda Decisions 跟踪报告",
+        "text": "此前在征求意见阶段即已重点提示：非公开保密路演或可排除出 MPM；而现金及现金等价物和融资负债两项决定将广泛波及银行、投资公司及制造商兼出租人。",
+        "url": "https://assets.kpmg.com/content/dam/kpmgsites/au/pdf/2026/ifrs-agenda-decisions-30-september-2026.pdf.coredownload.inline.pdf"
+      },
+      {
+        "firm": "pwc",
+        "name": "PwC",
+        "date": "2026.10.09",
+        "title": "PwC In depth: IFRS 18 议程决定全景解读",
+        "text": "梳理了这批核心议题对利润表分类政策选择及 MPM 披露范围的实务影响，并建议企业在 2027 年首季报前固化会计政策判断底稿。",
+        "url": "https://viewpoint.pwc.com/gx/en/pwc/in-depth/2026/ib_int202606.html"
+      },
+      {
+        "firm": "ey",
+        "name": "EY",
+        "date": "2026.12.09",
+        "title": "Good Group (International) Limited – IFRS 18",
+        "text": "结合最新实务进展更新 IFRS 18 示范报表与附注架构，展示混合列报及 MPM 调节表的标准披露范例。",
+        "url": "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/technical/ifrs-technical-resources/documents/ey-gl-good-group-ifrs-18-december-09-2026.pdf"
+      }
+    ],
+    "related": "https://www.ifrs.org/news-and-events/updates/iasb/2026/iasb-update-december-2026/"
+  },
+  {
+    "id": "n17",
+    "date": "2026.12",
+    "phase": "p3",
+    "status": "support",
+    "title": "官方播客并读两个 MPM 难题",
+    "short": "同一期节目谈到毛利类小计和假设性收支，两个问题所处的程序阶段不同。",
+    "tooltip": "同一期节目谈到毛利类小计和假设性收支，两个问题所处的程序阶段不同。",
+    "summary": "同一期节目谈到毛利类小计和假设性收支，两个问题所处的程序阶段不同。",
+    "highlights": [
+      "前者仍在征求意见，后者已有议程决定。节目适合了解讨论背景，形成会计判断仍应引用书面材料。"
+    ],
+    "auditImpact": "让投资者关系团队各找一个公开小计，说明为何排除或为何纳入 MPM。",
+    "officialUrl": "https://www.ifrs.org/news-and-events/news/2026/12/ifric-podcast-discusses-two-topics-ifrs-18/",
+    "officialLabel": "查看官方原文",
+    "bigFour": []
+  },
+  {
+    "id": "n14",
+    "date": "2027.01.01",
+    "phase": "p4",
+    "status": "standard",
+    "title": "强制适用看年度起点",
+    "short": "IFRS 18 适用于 2027 年 1 月 1 日或之后开始的年度期间，允许提前采用，要求追溯应用。",
+    "tooltip": "IFRS 18 适用于 2027 年 1 月 1 日或之后开始的年度期间，允许提前采用，要求追溯应用。",
+    "summary": "IFRS 18 适用于 2027 年 1 月 1 日或之后开始的年度期间，允许提前采用，要求追溯应用。",
+    "highlights": [
+      "日历年企业若按时首次执行，2027 年报需重列 2026 年比较数据。6 月结账企业通常从 2027 年 7 月开始的年度适用。"
+    ],
+    "auditImpact": "按过渡条款核对比较期损益逐行调节和首年中期报告要求。",
+    "officialUrl": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-18-presentation-and-disclosure-in-financial-statements/",
+    "officialLabel": "查看官方原文",
+    "bigFour": [
+      {
+        "firm": "deloitte",
+        "name": "Deloitte",
+        "date": "2026.06.07",
+        "title": "iGAAP in Focus: IFRS 18 切换清单",
+        "text": "建议企业重点推进四项收官工作：固化主营业务判定备忘录、改造总账/报表映射规则、建立外部沟通 MPM 台账以及开展早期投资者沟通。",
+        "url": "https://www.iasplus.com/en/publications/global/newsletters/igaap-in-focus/2026/ifrs-18-application"
+      },
+      {
+        "firm": "ey",
+        "name": "EY",
+        "date": "2026.12.09",
+        "title": "Good Group – IFRS 18 示范报表",
+        "text": "可直接作为 2027 年执行期合并报表模板与附注披露结构（含 MPM 单一附注）的对标参照。",
+        "url": "https://www.ey.com/content/dam/ey-unified-site/ey-com/en-gl/technical/ifrs-technical-resources/documents/ey-gl-good-group-ifrs-18-december-09-2026.pdf"
+      },
+      {
+        "firm": "pwc",
+        "name": "PwC",
+        "date": "2026.08.06",
+        "title": "PwC In brief: 提前评估替代税负影响",
+        "text": "提醒受替代税制影响的企业注意 ED 最终定案与首个 IFRS 18 年度报告期间的时间差，宜尽早模拟不同列报口径下的经营利润。",
+        "url": "https://viewpoint.pwc.com/ca/en/pwc/in-briefs/2026/ib_int202618.html"
+      },
+      {
+        "firm": "kpmg",
+        "name": "KPMG",
+        "date": "2026",
+        "title": "Illustrative disclosures: 首次执行对照指引",
+        "text": "辅助编制者校验过渡期重述披露及 IAS 7 现金流量表间接法起点变更后的勾稽关系。",
+        "url": "https://assets.kpmg.com/content/dam/kpmgsites/at/pdf/dienstleistungen/audit/kpmg-ifrs-konzermabschluss-anwendung-ifrs-18-muster-englisch.pdf.coredownload.inline.pdf"
+      }
+    ]
+  },
+  {
+    "id": "n18",
+    "date": "2027.02.02",
+    "phase": "p4",
+    "status": "ed",
+    "title": "意见截止日｜毛利类小计",
+    "short": "暂定议程决定的反馈期限。此日期并非新规生效日。",
+    "tooltip": "暂定议程决定的反馈期限。此日期并非新规生效日。",
+    "summary": "暂定议程决定的反馈期限。此日期并非新规生效日。",
+    "highlights": [
+      "跟踪后续反馈、委员会结论及 IASB 是否提出异议。"
+    ],
+    "auditImpact": "保留当前判断和可能变化的影响测算。",
+    "officialUrl": "https://www.ifrs.org/news-and-events/updates/ifric/2026/ifric-update-november-2026/",
+    "officialLabel": "查看官方原文",
+    "bigFour": []
+  },
+  {
+    "id": "n19",
+    "date": "2027.04.09",
+    "phase": "p4",
+    "status": "ed",
+    "title": "意见截止日｜替代所得税税费",
+    "short": "征求意见稿的反馈窗口预计在这一天关闭。",
+    "tooltip": "征求意见稿的反馈窗口预计在这一天关闭。",
+    "summary": "征求意见稿的反馈窗口预计在这一天关闭。",
+    "highlights": [
+      "正式文本、生效日期和过渡要求须等待后续发布。"
+    ],
+    "auditImpact": "按税种整理合同、法规、税额和模拟报表影响。",
+    "officialUrl": "https://www.ifrs.org/projects/work-plan/presentation-taxes-other-changes-not-income-taxes-scope-ias-12-ifrs-18/ed-cl-presentation-tax-charges-income-taxes/",
+    "officialLabel": "查看官方原文",
+    "bigFour": []
+  }
+];
+
+  let state = {
+    filter: 'all',
+    bigFourEnabled: true,
+    activeNodeId: null
+  };
+
+  try {
+    const saved = localStorage.getItem('ifrs18_b4_enabled');
+    if (saved === 'false') state.bigFourEnabled = false;
+  } catch (e) {}
+
+  const treeRoot = document.getElementById('tree-root');
+  const visibleCountEl = document.getElementById('visible-count');
+  const b4ToggleBtn = document.getElementById('b4-toggle');
+  const b4ToggleLabel = document.getElementById('b4-toggle-label');
+  const modalBackdrop = document.getElementById('detail-modal');
+  const modalDate = document.getElementById('modal-date');
+  const modalStatus = document.getElementById('modal-status');
+  const modalTitle = document.getElementById('modal-title');
+  const modalBody = document.getElementById('modal-body');
+  const modalPrev = document.getElementById('modal-prev');
+  const modalNext = document.getElementById('modal-next');
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-show'), 2200);
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderTree() {
+    // Keep spine element
+    const spine = treeRoot.querySelector('.tree-spine');
+    treeRoot.innerHTML = '';
+    treeRoot.appendChild(spine);
+
+    let globalIdx = 0;
+    let visibleCount = 0;
+
+    PHASES.forEach(phase => {
+      const phaseNodes = NODES.filter(n => n.phase === phase.id);
+      const section = document.createElement('section');
+      section.className = 'phase-section';
+      section.innerHTML = `
+        <div class="phase-header">
+          <div class="phase-pill">
+            <span>${escapeHtml(phase.title)}</span>
+            <span class="phase-sub">${escapeHtml(phase.sub)}</span>
+          </div>
+        </div>
+      `;
+
+      phaseNodes.forEach(node => {
+        const side = globalIdx % 2 === 0 ? 'side-left' : 'side-right';
+        globalIdx++;
+        const q=document.getElementById('tree-query').value.trim().toLowerCase();
+        const matches = (state.filter === 'all' || node.status === state.filter)&&[node.date,node.title,node.short,...node.highlights,node.auditImpact,...node.bigFour.map(x=>x.name+' '+x.title)].join(' ').toLowerCase().includes(q);
+        if (matches) visibleCount++;
+
+        const row = document.createElement('div');
+        row.className = `node-row ${side}${matches ? '' : ' is-dimmed'}`;
+        row.dataset.status = node.status;
+        row.dataset.nodeId = node.id;
+
+        const firmsHtml = node.bigFour.map(b =>
+          `<span class="firm-chip ${b.firm}">${escapeHtml(b.name)}</span>`
+        ).join('');
+
+        const cardHtml = `
+          <button type="button" class="node-card" data-open-id="${node.id}">
+            <div class="node-tooltip">${escapeHtml(node.tooltip)}<br><span style="color:#93c5fd">点击查看官方要点${state.bigFourEnabled && node.bigFour.length ? ' + 四大解读' : ''}</span></div>
+            <div class="node-top">
+              <span class="node-date">${escapeHtml(node.date)}</span>
+              <span class="status-tag">${escapeHtml(STATUS_META[node.status].label)}</span>
+            </div>
+            <h3 class="node-title">${escapeHtml(node.title)}</h3>
+            <p class="node-desc">${escapeHtml(node.short)}</p>
+            <div class="node-foot">
+              <span class="firm-dots${state.bigFourEnabled && node.bigFour.length ? '' : ' is-muted'}" title="可查看的四大解读">${firmsHtml}</span>
+              <span class="click-hint">${state.bigFourEnabled && node.bigFour.length ? '展开详情与四大解读 →' : '展开官方详情 →'}</span>
+            </div>
+          </button>
+        `;
+
+        row.innerHTML = `
+          <div class="node-slot-left">${side === 'side-left' ? cardHtml : ''}</div>
+          <div class="node-anchor">
+            <span class="branch-line" aria-hidden="true"></span>
+            <span class="anchor-dot" data-open-id="${node.id}" title="${escapeHtml(node.title)}"></span>
+          </div>
+          <div class="node-slot-right">${side === 'side-right' ? cardHtml : ''}</div>
+        `;
+        section.appendChild(row);
+      });
+
+      treeRoot.appendChild(section);
+    });
+
+    document.getElementById("tree-empty").hidden=!!visibleCount;visibleCountEl.textContent = `显示 ${visibleCount} / ${NODES.length} 节点`;
+    b4ToggleBtn.setAttribute('aria-pressed', String(state.bigFourEnabled));
+    b4ToggleLabel.textContent = state.bigFourEnabled ? '四大解读浮窗：已开启' : '四大解读浮窗：已关闭';
+  }
+
+  function renderModal(nodeId) {
+    const idx = NODES.findIndex(n => n.id === nodeId);
+    if (idx === -1) return;
+    const node = NODES[idx];
+    const st = STATUS_META[node.status];
+    state.activeNodeId = node.id;
+
+    modalDate.textContent = node.date;
+    modalDate.style.color = st.color;
+    modalDate.style.background = node.status === 'standard' ? 'var(--c-standard-bg)'
+      : node.status === 'agenda' ? 'var(--c-agenda-bg)'
+      : node.status === 'ed' ? 'var(--c-ed-bg)' : 'var(--c-support-bg)';
+    modalStatus.textContent = st.label;
+    modalTitle.textContent = node.title;
+
+    const highlightsHtml = node.highlights.map(h => `<li>${escapeHtml(h)}</li>`).join('');
+
+    let b4SectionHtml = '';
+    if (!node.bigFour.length) { b4SectionHtml = ""; } else if (state.bigFourEnabled) {
+      const cardsHtml = node.bigFour.map(item => `
+        <article class="b4-card">
+          <div class="b4-top">
+            <span class="b4-firm ${item.firm}">${escapeHtml(item.name)}</span>
+            <span class="b4-date">${escapeHtml(item.date)}</span>
+          </div>
+          <div class="b4-title">${escapeHtml(item.title)}</div>
+          <p class="b4-text">${escapeHtml(item.text)}</p>
+          ${item.note ? `<div class="b4-note">${escapeHtml(item.note)}</div>` : ''}
+          <div>
+            <a class="ext-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">查看机构原文 ↗</a>
+          </div>
+        </article>
+      `).join('');
+
+      b4SectionHtml = `
+        <div>
+          <div class="b4-header">
+            <h3>四大及专业机构解读（${node.bigFour.length} 条延伸阅读）</h3>
+            <button type="button" class="btn" id="inline-b4-off" style="padding:4px 10px;font-size:12px;">暂时隐藏四大解读</button>
+          </div>
+          <div class="b4-grid">${cardsHtml}</div>
+        </div>
+      `;
+    } else {
+      b4SectionHtml = `
+        <div class="b4-off-notice">
+          <span>当前已关闭“四大解读浮窗”模式，仅展示 IASB / IFRS 基金会官方信息。</span>
+          <button type="button" class="btn btn-primary" id="inline-b4-on" style="padding:5px 12px;font-size:12px;">立即开启四大解读</button>
+        </div>
+      `;
+    }
+
+    modalBody.innerHTML = `
+      <div class="section-box">
+        <h3>
+          <span>文件导读 · 本站归纳</span>
+          <a class="ext-link" href="${escapeHtml(node.officialUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(node.officialLabel)} ↗</a>
+        </h3>
+        <p>${escapeHtml(node.summary)}</p>
+        <ul class="official-list">${highlightsHtml}</ul>${node.related?'<p><a class="ext-link" target="_blank" rel="noopener noreferrer" href="'+escapeHtml(node.related)+'">相关官方文件（原时间树） ↗</a></p>':""}
+        <div class="audit-callout"><strong>实务复核：</strong>${escapeHtml(node.auditImpact)}</div><p><a class="ext-link" href="article.html#${node.id}">在博文中阅读此节点 →</a></p>
+      </div>
+      ${b4SectionHtml}
+    `;
+
+    const inlineOff = document.getElementById('inline-b4-off');
+    if (inlineOff) inlineOff.addEventListener('click', () => setBigFourMode(false));
+    const inlineOn = document.getElementById('inline-b4-on');
+    if (inlineOn) inlineOn.addEventListener('click', () => setBigFourMode(true));
+
+    modalPrev.disabled = idx === 0;
+    modalNext.disabled = idx === NODES.length - 1;
+    modalBackdrop.classList.add('is-open');
+    modalBackdrop.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    modalBackdrop.classList.remove('is-open');
+    modalBackdrop.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    state.activeNodeId = null;
+  }
+
+  function setBigFourMode(enabled) {
+    state.bigFourEnabled = enabled;
+    try { localStorage.setItem('ifrs18_b4_enabled', String(enabled)); } catch (e) {}
+    renderTree();
+    if (state.activeNodeId) {
+      renderModal(state.activeNodeId);
+    }
+    showToast(enabled ? '已开启“四大解读浮窗”模式' : '已切换为仅官方信息模式');
+  }
+
+  // Event delegation for tree node clicks
+  treeRoot.addEventListener('click', e => {
+    const trigger = e.target.closest('[data-open-id]');
+    if (!trigger) return;
+    renderModal(trigger.dataset.openId);
+  });
+
+  // Filter buttons
+  document.querySelectorAll('.pill[data-filter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.pill[data-filter]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.filter = btn.dataset.filter;
+      renderTree();
+    });
+  });
+
+  // Top Big Four toggle
+  b4ToggleBtn.addEventListener('click', () => setBigFourMode(!state.bigFourEnabled));
+
+  // Modal close handlers
+  document.getElementById('modal-close').addEventListener('click', closeModal);
+  document.getElementById('modal-close-foot').addEventListener('click', closeModal);
+  modalBackdrop.addEventListener('click', e => {
+    if (e.target === modalBackdrop) closeModal();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && state.activeNodeId) closeModal();
+    if (e.key === 'ArrowLeft' && state.activeNodeId) {
+      const idx = NODES.findIndex(n => n.id === state.activeNodeId);
+      if (idx > 0) renderModal(NODES[idx - 1].id);
+    }
+    if (e.key === 'ArrowRight' && state.activeNodeId) {
+      const idx = NODES.findIndex(n => n.id === state.activeNodeId);
+      if (idx >= 0 && idx < NODES.length - 1) renderModal(NODES[idx + 1].id);
+    }
+  });
+
+  modalPrev.addEventListener('click', () => {
+    const idx = NODES.findIndex(n => n.id === state.activeNodeId);
+    if (idx > 0) renderModal(NODES[idx - 1].id);
+  });
+  modalNext.addEventListener('click', () => {
+    const idx = NODES.findIndex(n => n.id === state.activeNodeId);
+    if (idx >= 0 && idx < NODES.length - 1) renderModal(NODES[idx + 1].id);
+  });
+
+  document.getElementById('tree-query').oninput=renderTree;
+  renderTree();
+  function fromLink(){
+    const id=location.hash.slice(1);
+    if(!NODES.some(n=>n.id===id))return;
+    treeRoot.querySelector('[data-open-id="'+id+'"]')?.scrollIntoView({block:'center'});
+    renderModal(id)
+  }
+  fromLink(); window.addEventListener('hashchange',fromLink)
+})();
+</script>
+</body>
+</html>
